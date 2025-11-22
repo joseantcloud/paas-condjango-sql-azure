@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Vista_SQL_Django" id="vista-sql-1">
+    <mxGraphModel dx="827" dy="494" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Tabla física en SQL Server -->
+        <mxCell id="2" value="Tabla física&#10;[SalesLT].[Customer]" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="190" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Vista lógica -->
+        <mxCell id="3" value="Vista lógica&#10;[dbo].[CustomerView]&#10;&#10;SELECT CustomerID, FirstName, LastName&#10;FROM SalesLT.Customer" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="120" width="260" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Aplicación Django -->
+        <mxCell id="4" value="Aplicación Django&#10;Modelo Product&#10;Meta.db_table = &quot;CustomerView&quot;" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="140" width="230" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Flecha: Tabla -> Vista -->
+        <mxCell id="10" value="La vista es una&#10;consulta guardada" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Flecha: Django -> Vista -->
+        <mxCell id="11" value="SELECT * FROM CustomerView" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="4" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Caja: Qué es una vista -->
+        <mxCell id="5" value="¿Qué es una VISTA?&#10;&#10;• Es una consulta guardada con nombre.&#10;• No es una tabla física nueva.&#10;• Es una capa lógica que hace SELECT sobre una o varias tablas.&#10;• Cuando haces SELECT * FROM Vista, SQL ejecuta el SELECT que la define." style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="400" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Caja: Ventajas -->
+        <mxCell id="6" value="Ventajas de usar VISTAS&#10;&#10;• Simplificar consultas complejas.&#10;• Exponer solo algunas columnas (ej. ocultar costos).&#10;• Filtrar datos (ej. solo registros activos).&#10;• Para Django se ve como una tabla más (solo lectura)." style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="20" width="350" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Caja: Por qué importa para DevOps -->
+        <mxCell id="7" value="¿Por qué importa para DevOps?&#10;&#10;• Te permite hacer cambios en tablas físicas sin romper a las apps: mantienes la misma vista como contrato de datos.&#10;• Te ayuda a aplicar seguridad por capas: dar acceso solo a vistas (lectura controlada).&#10;• Facilita migraciones, refactors y pruebas en pipelines (CI/CD) cambiando la vista o su definición.&#10;• Mejor observabilidad: puedes crear vistas específicas para reportes y monitoreo." style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="280" width="580" height="150" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
